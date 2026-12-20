@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare:web": "node scripts/prepare.mjs",
+    "prepare:web": "node -e \"require('fs').copyFileSync('node_modules/xlsx/dist/xlsx.full.min.js','www/xlsx.min.js')\"",
     "sync": "npm run prepare:web && npx cap sync android",
     "assets": "npx capacitor-assets generate --android"
   },
