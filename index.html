@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دیکته پارک</title>
+<meta name="claude:search" content="دیکته پارک یک بازی املا و دیکته برای کودکان پایه اول تا ششم است. کودک کلمه را می‌شنود و با حروف می‌سازد، حرف گم‌شده را پیدا می‌کند یا شکل درست را انتخاب می‌کند. رنگارنگ و شبیه شهربازی است و بخش مدیریت برای ورود کلمات از اکسل دارد.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(#8fd8ff,#d6f3ff 45%,#b8f0a0 100%);background-attachment:fixed;min-height:100vh;color:#33265c}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+h1{margin:0;font-size:30px;font-weight:900;color:#ff5c8a;text-shadow:2px 3px 0 #fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:0 3px 0 #0002}
+.mascot{font-size:64px;animation:bob 2s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.bubble{background:#fff;border-radius:22px;padding:12px 16px;font-weight:700;box-shadow:0 4px 0 #0002;flex:1}
+.row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:0;border-radius:26px;padding:16px 10px;color:#fff;font:inherit;font-weight:900;font-size:19px;box-shadow:0 7px 0 #0003;cursor:pointer;text-align:center}
+.card:active,.btn:active,.tile:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.card span{display:block;font-size:42px}
+.card small{display:block;font-weight:700;font-size:12px;opacity:.9}
+.btn{border:0;border-radius:20px;padding:12px 18px;font:inherit;font-weight:900;font-size:17px;color:#fff;background:#ff7a1a;box-shadow:0 5px 0 #b34d00;cursor:pointer}
+.btn.g{background:#22c55e;box-shadow:0 5px 0 #15803d}.btn.b{background:#3b82f6;box-shadow:0 5px 0 #1d4ed8}.btn.w{background:#fff;color:#555;box-shadow:0 5px 0 #0003}
+.lesson{background:#fff;border-radius:22px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin:10px 0;box-shadow:0 5px 0 #0002;cursor:pointer;font-weight:900;font-size:18px;border-right:10px solid var(--c)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;box-shadow:0 -4px 12px #0002;max-width:520px;margin:0 auto}
+.nav button{border:0;background:none;font:inherit;font-weight:700;font-size:12px;color:#7a6aa8;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.nav b{font-size:26px}
+.bar{height:16px;background:#fff;border-radius:10px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#ff7a1a);border-radius:10px;transition:width .4s}
+.slots{min-height:84px;background:#fff;border:4px dashed #ffb703;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;margin:14px 0;padding:6px;letter-spacing:2px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{width:60px;height:64px;border:0;border-radius:18px;font:inherit;font-size:32px;font-weight:900;color:#fff;box-shadow:0 5px 0 #0003;cursor:pointer}
+.tile[disabled]{opacity:.25}
+.big{font-size:56px;width:96px;height:96px;border-radius:50%;border:0;background:#3b82f6;color:#fff;box-shadow:0 7px 0 #1d4ed8;cursor:pointer;margin:6px auto;display:block}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff9;font-size:90px;z-index:9;animation:pop .5s}
+.ov div{font-size:28px;font-weight:900;color:#16a34a}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.fall{position:fixed;top:-40px;font-size:28px;animation:fall 3s linear forwards;z-index:10;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.panel{background:#fff;border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 4px 0 #0002}
+input[type=text],input[type=password],input[type=file]{font:inherit;padding:10px;border-radius:14px;border:2px solid #ccc;width:100%}
+.err{background:#ffe4e6;border-radius:16px;padding:10px;font-weight:700;margin-top:10px;text-align:center}
+.badge{display:inline-block;margin:4px;padding:10px;border-radius:18px;background:#fff;text-align:center;width:30%;font-size:12px;font-weight:700}.badge b{font-size:36px;display:block}.badge.off{filter:grayscale(1);opacity:.4}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="xlsx.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),A=$('#app');
+const COL=['#ff5c8a','#ff9f1c','#2ec4b6','#7b61ff','#3b82f6','#ef476f'];
+const GN=['اول','دوم','سوم','چهارم','پنجم','ششم'],GE=['🌱','🌼','🦋','🚀','🏰','👑'];
+const DEF={1:{'درس ۱':'بابا آب نان دارد باد','درس ۲':'مادر دست پا نور سیب'},2:{'درس ۱':'مدرسه کتاب دوست گل','درس ۲':'باران خانه پدر ماهی'},3:{'درس ۱':'صبح سفره معلم صابون','درس ۲':'ثروت غذا قایق ظهر'},4:{'درس ۱':'مسافر صندوق طبیعت ضربه','درس ۲':'ذخیره حاضر غروب تصمیم'},5:{'درس ۱':'مسئول قدرت اتفاق مصرف','درس ۲':'تأثیر ظرافت خلاقیت حقیقت'},6:{'درس ۱':'مهارت ضرورت اعتماد استقلال','درس ۲':'ملاحظه تحمل غیرت اخلاص'}};
+const HOM={ص:'سث',س:'صث',ث:'سص',ز:'ذضظ',ذ:'زضظ',ض:'زذظ',ظ:'زذض',ت:'ط',ط:'ت',ق:'غ',غ:'ق',ح:'ه',ه:'ح'};
+const ALPHA=[...'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'];
+const IV=[0,10/1440,1,3,7,14,30];
+let D,P,pin='1234';
+function load(){try{D=JSON.parse(localStorage.getItem('dp_d'))}catch(e){}try{P=JSON.parse(localStorage.getItem('dp_p'))}catch(e){}
+ if(!D){D={};for(const g in DEF){D[g]={};for(const l in DEF[g])D[g][l]=DEF[g][l].split(' ')}}
+ P=P||{stars:0,coins:0,w:{},err:{},ls:{},last:'',streak:0,days:0,done:0}}
+function save(){try{localStorage.setItem('dp_d',JSON.stringify(D));localStorage.setItem('dp_p',JSON.stringify(P));localStorage.setItem('dp_s',JSON.stringify(S))}catch(e){}}
+load();
+let S;try{S=JSON.parse(localStorage.getItem('dp_s'))}catch(e){}S=S||{1:['بابا نان دارد','آب باران است'],2:['مدرسه ما بزرگ است','دوست من کتاب می‌خواند'],3:['صبح با صابون دست می‌شویم','معلم ما مهربان است'],4:['مسافر صندوق را برداشت','غروب خورشید زیبا بود'],5:['مسئول مدرسه تصمیم گرفت','قدرت حقیقت زیاد است'],6:['مهارت با تمرین به دست می‌آید','اعتماد به نفس مهم است']};
+const sh=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)];
+let TTSP=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())TTSP=Capacitor.registerPlugin('TextToSpeech')}catch(e){}
+function say(t){try{if(TTSP){TTSP.stop().catch(()=>{});TTSP.speak({text:t,lang:'fa-IR',rate:.8,pitch:1,volume:1}).catch(()=>{});return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+function confetti(){for(let i=0;i<24;i++){const s=document.createElement('span');s.className='fall';s.textContent=pick(['⭐','🎈','🎉','🍭','🌈','✨']);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+const due=()=>Object.keys(P.w).filter(w=>P.w[w].d<=Date.now()&&P.w[w].b<6);
+const mastered=()=>Object.keys(P.w).filter(w=>P.w[w].b>=5).length;
+function nav(on){return `<div class="nav">${[['home','🏠','خانه'],['map','🗺️','نقشه'],['rev','🔁','مرور ('+due().length+')'],['bad','🏅','نشان‌ها'],['adm','🔒','والدین']].map(x=>`<button onclick="go('${x[0]}')" style="${on==x[0]?'color:#ff5c8a':''}"><b>${x[1]}</b>${x[2]}</button>`).join('')}</div>`}
+function stats(){return `<div class="top"><h1>دیکته پارک 🎡</h1><div style="display:flex;gap:6px"><span class="chip">⭐ ${P.stars}</span><span class="chip">🪙 ${P.coins}</span></div></div>`}
+function go(s,x){({home,rev,bad,adm,map:mapScr,les:()=>les(x)})[s]();window.scrollTo(0,0)}
+function home(){A.innerHTML=stats()+`<div class="row"><span class="mascot">🦊</span><div class="bubble">سلام دوست من! امروز کدوم قسمت پارک رو بریم؟ ${P.streak>1?'🔥 '+P.streak+' روز پشت‌سرهم!':''}</div></div><div class="grid">${GN.map((n,i)=>`<button class="card" style="background:${COL[i]}" onclick="go('les',${i+1})"><span>${GE[i]}</span>پایه ${n}<small>${Object.keys(D[i+1]||{}).length} درس</small></button>`).join('')}</div>`+nav('home')}
+function les(g){const L=D[g]||{};A.innerHTML=`<div class="top"><button class="btn w" onclick="home()">➡️ برگشت</button><h1 style="font-size:24px">پایه ${GN[g-1]} ${GE[g-1]}</h1></div>`+(Object.keys(L).length?Object.keys(L).map(l=>{const s=P.ls[g+l]||0;return `<div class="lesson" style="--c:${COL[g-1]}" data-g="${g}" data-l="${l}"><span>${l}<br><small>${L[l].length} کلمه</small></span><span>${'⭐'.repeat(s)}${'☆'.repeat(3-s)} ▶️</span></div>`}).join(''):'<div class="panel">هنوز درسی وارد نشده است.</div>')+`<button class="btn g" style="width:100%;margin-top:8px" onclick="startGame([].concat(...Object.values(D[${g}]||{})),'ماجراجویی پایه ${GN[g-1]}')">🎲 ماجراجویی همه درس‌ها</button><button class="btn b" style="width:100%;margin-top:10px" onclick="sentGame(${g})">🚂 قطار جمله‌ها</button>`+nav('home');
+ A.querySelectorAll('.lesson').forEach(e=>e.onclick=()=>startGame(D[e.dataset.g][e.dataset.l],e.dataset.l,e.dataset.g+e.dataset.l))}
+function rev(){const d=due();if(!d.length){A.innerHTML=stats()+`<div class="panel" style="text-align:center"><div class="mascot">😴</div><h2>امروز کلمه‌ای برای مرور نیست!</h2>کلمه‌هایی که اشتباه بنویسی اینجا برمی‌گردند.</div>`+nav('rev');return}
+ A.innerHTML=stats()+`<div class="panel">🔁 <b>${d.length}</b> کلمه آماده مرور است. مرور به‌موقع، کلمه‌ها را برای همیشه تو ذهنت نگه می‌دارد!</div><button class="btn g" style="width:100%" onclick="startGame(due(),'مرور هوشمند')">شروع مرور</button>`+nav('rev')}
+function bad(){const t=P.stars;const B=[['🥉','برنزی',5],['🥈','نقره‌ای',20],['🥇','طلایی',50],['💎','الماس',100],['🏆','قهرمان',200],['🌟','افسانه',400]];
+ A.innerHTML=stats()+`<div class="panel">🔥 روزهای پشت‌سرهم: <b>${P.streak}</b><br>✅ کلمه‌های تثبیت‌شده: <b>${mastered()}</b></div>`+B.map(b=>`<div class="badge ${t>=b[2]?'':'off'}"><b>${b[0]}</b>${b[1]}<br>${b[2]} ستاره</div>`).join('')+nav('bad')}
+let Q,qi,okc,tt,tk,ans,cur,md,lk,busy;
+function startGame(ws,t,key){if(!ws.length)return;md='';Q=sh(ws).slice(0,10);qi=0;okc=0;tt=t;lk=key;nxt()}
+function nxt(){if(md=='sent')return sq();if(qi>=Q.length)return fin();busy=0;cur=Q[qi];md=pick(['listen','scramble','missing','detect']);const w=cur;
+ const hd=`<div class="top"><button class="btn w" onclick="home()">✖</button><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><span class="chip">${qi+1}/${Q.length}</span></div>`;
+ const sp=`<button class="big" onclick="say(cur)">🔊</button>`;let body='';
+ if(md=='listen'||md=='scramble'){const ex=md=='listen'?sh(ALPHA.filter(c=>!w.includes(c))).slice(0,2):[];tk=sh([...w].concat(ex)).map((c,i)=>({c,u:0,k:COL[i%6]}));ans=[];
+  body=`<div class="bubble" style="margin:10px 0">${md=='listen'?'🎧 گوش کن و کلمه را بساز':'🧩 حرف‌های به‌هم‌ریخته را مرتب کن'}</div>${sp}<div class="slots" id="sl"></div><div class="tiles" id="ti"></div><div class="row" style="justify-content:center"><button class="btn b" onclick="undo()">⌫ پاک کن</button></div>`}
+ else if(md=='missing'){const p=Math.floor(Math.random()*w.length);const c=w[p];const alt=[...(HOM[c]||'')].concat(sh(ALPHA).slice(0,3)).filter(x=>x!=c);const o=sh([c,...alt.slice(0,2)]);
+  body=`<div class="bubble" style="margin:10px 0">🔍 کدام حرف گم شده؟</div>${sp}<div class="slots">${w.slice(0,p)}<span style="color:#ff5c8a">＿</span>${w.slice(p+1)}</div><div class="tiles">${o.map((x,i)=>`<button class="tile" style="background:${COL[i]}" data-v="${x}">${x}</button>`).join('')}</div>`}
+ else{const ws=[w];let n=0;while(ws.length<3&&n++<30){let a=[...w];const idx=a.map((c,i)=>HOM[c]?i:-1).filter(i=>i>=0);let v;if(idx.length){const i=pick(idx);a[i]=pick([...HOM[a[i]]])}else if(a.length>2){const i=Math.floor(Math.random()*(a.length-1));[a[i],a[i+1]]=[a[i+1],a[i]]}else a.pop();v=a.join('');if(!ws.includes(v))ws.push(v)}
+  body=`<div class="bubble" style="margin:10px 0">🕵️ کارآگاه املا: کدام درسته؟</div>${sp}<div style="display:grid;gap:10px;margin-top:10px">${sh(ws).map((x,i)=>`<button class="tile" style="width:100%;background:${COL[i]};font-size:30px" data-v="${x}">${x}</button>`).join('')}</div>`}
+ A.innerHTML=hd+`<div style="text-align:center;font-size:12px;margin-top:6px">${tt}</div>`+body;
+ A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(busy)return;const v=b.dataset.v;md=='missing'?answer(v==w[0+(A.querySelector('.slots').textContent.indexOf('＿'))],w):answer(v==w,v)});
+ if(tk&&(md=='listen'||md=='scramble'))draw();setTimeout(()=>say(w),400)}
+function draw(){$('#sl').textContent=ans.map(i=>tk[i].c).join(md=='sent'?' ':'');$('#ti').innerHTML=tk.map((t,i)=>`<button class="tile" style="background:${t.k}" ${t.u?'disabled':''} onclick="tap(${i})">${t.c}</button>`).join('')}
+function tap(i){if(busy||tk[i].u)return;tk[i].u=1;ans.push(i);draw();if(ans.length==(md=='sent'?tk.length:cur.length)){const g=ans.map(i=>tk[i].c).join(md=='sent'?' ':'');answer(g==cur,g)}}
+function undo(){if(busy||!ans.length)return;tk[ans.pop()].u=0;draw()}
+function classify(g,w){if(g.length<w.length)return 'حذف حرف';if(g.length>w.length)return 'حرف اضافه';let d=[...w].map((c,i)=>[c,g[i]]).filter(x=>x[0]!=x[1]);return d.length&&d.every(x=>HOM[x[0]]&&HOM[x[0]].includes(x[1]))?'حروف هم‌آوا ('+d[0][0]+'/'+d[0][1]+')':'جابه‌جایی یا اشتباه'}
+function answer(c,g){if(busy)return;busy=1;const w=cur;const r=md=='sent'?{b:0,ok:0,bad:0}:(P.w[w]=P.w[w]||{b:0,d:0,ok:0,bad:0});
+ if(c){r.b=Math.min(6,r.b+1);r.ok++;okc++;P.coins+=5}else{r.b=0;r.bad++;if(md!='sent'){const k=classify(String(g),w);P.err[k]=(P.err[k]||0)+1}}
+ r.d=Date.now()+IV[r.b]*864e5;qi++;save();
+ const o=document.createElement('div');o.className='ov';
+ if(c){o.innerHTML=`${pick(['🎉','🌟','🦄','🏆'])}<div>آفرین!</div>`;document.body.appendChild(o);confetti();setTimeout(()=>{o.remove();nxt()},1100)}
+ else{o.innerHTML=`🤗<div>نگران نباش! درستش این است:</div><div style="font-size:48px;color:#ff5c8a">${w}</div><button class="btn g" style="margin-top:16px">ادامه ➡️</button>`;document.body.appendChild(o);say(w);o.querySelector('button').onclick=()=>{o.remove();nxt()}}}
+function fin(){const s=okc>=Q.length*.9?3:okc>=Q.length*.6?2:okc>0?1:0;P.stars+=s;P.done++;if(lk)P.ls[lk]=Math.max(P.ls[lk]||0,s);P.coins+=s*3;
+ const t=new Date().toDateString();if(P.last!=t){P.streak=(P.last==new Date(Date.now()-864e5).toDateString())?P.streak+1:1;P.last=t}save();confetti();
+ A.innerHTML=`<div style="text-align:center;margin-top:30px"><div class="mascot">🦊</div><h1>تمام شد!</h1><div style="font-size:60px">${'⭐'.repeat(s)||'💪'}</div><div class="panel">درست: <b>${okc}</b> از ${Q.length}<br>🪙 +${okc*5+s*3} سکه<br>${s==0?'هر اشتباه یک قدم یادگیریه! کلمه‌ها برای مرور برمی‌گردند.':'عالی بود، قهرمان املا!'}</div><button class="btn g" onclick="${md=='sent'?'sentGame(sg)':'startGame(Q,tt,lk)'}">🔁 دوباره</button> <button class="btn" onclick="home()">🏠 خانه</button></div>`}
+function adm(){A.innerHTML=stats()+`<div class="panel"><h3>🔒 بخش والدین و مدیریت</h3><input type="password" id="pn" placeholder="رمز (پیش‌فرض ۱۲۳۴)"><br><br><button class="btn b" onclick="chk()">ورود</button></div>`+nav('adm')}
+function chk(){if($('#pn').value!=pin){$('#pn').style.borderColor='red';return}panel()}
+function panel(msg){const E=Object.entries(P.err).sort((a,b)=>b[1]-a[1]);const tot=Object.values(P.w).reduce((a,r)=>a+r.ok+r.bad,0),ok=Object.values(P.w).reduce((a,r)=>a+r.ok,0);
+ A.innerHTML=stats()+`<div class="panel"><h3>📊 گزارش پیشرفت</h3>کلمه‌های تمرین‌شده: <b>${Object.keys(P.w).length}</b><br>دقت املایی: <b>${tot?Math.round(ok/tot*100):0}٪</b><br>تثبیت‌شده: <b>${mastered()}</b> | نیازمند مرور: <b>${due().length}</b><br>جلسه‌ها: <b>${P.done}</b></div><div class="panel"><h3>⚠️ پرتکرارترین خطاها</h3>${E.length?E.slice(0,6).map(e=>`${e[0]}: <b>${e[1]}</b><br>`).join(''):'هنوز خطایی ثبت نشده 🎉'}</div><div class="panel"><h3>📥 ورود کلمات از اکسل</h3><small>ستون‌ها: <b>پایه | درس | کلمه | جمله (اختیاری)</b> (مثلاً: ۳ | درس ۱ | صابون). فایل xlsx یا csv.</small><br><br><input type="file" id="fl" accept=".xlsx,.xls,.csv">${msg?`<div class="err" style="background:#dcfce7">${msg}</div>`:''}<br><button class="btn" onclick="if(confirm)reset()">پاک‌کردن همه پیشرفت</button></div>`+nav('adm');
+ $('#fl').onchange=e=>imp(e.target.files[0])}
+function reset(){P={stars:0,coins:0,w:{},err:{},ls:{},last:'',streak:0,days:0,done:0};save();panel('پیشرفت پاک شد')}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});let n=0;
+ wb.SheetNames.forEach(sn=>XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1}).forEach(row=>{if(!row||row.length<3)return;let g=String(row[0]).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));let gi=parseInt(g);if(!gi)gi=GN.findIndex(x=>g.includes(x))+1;const l=String(row[1]).trim(),w=String(row[2]).trim();if(!(gi>=1&&gi<=6)||!l||!w)return;D[gi]=D[gi]||{};D[gi][l]=D[gi][l]||[];if(!D[gi][l].includes(w)){D[gi][l].push(w);n++}if(row[3]){const s=String(row[3]).trim();S[gi]=S[gi]||[];if(s&&!S[gi].includes(s)){S[gi].push(s);n++}}}));
+ save();panel(n?`✅ ${n} کلمه وارد شد`:'کلمه‌ای پیدا نشد؛ قالب ستون‌ها را بررسی کنید')}catch(x){panel('خطا در خواندن فایل')}};r.readAsArrayBuffer(f)}
+let sg;
+function sentGame(g){const L=S[g]||[];if(!L.length)return;sg=g;Q=sh(L).slice(0,5);qi=0;okc=0;tt='قطار جمله‌ها';lk=null;sq()}
+function sq(){if(qi>=Q.length)return fin();busy=0;md='sent';cur=Q[qi];tk=sh(cur.split(' ')).map((c,i)=>({c,u:0,k:COL[i%6]}));ans=[];
+ A.innerHTML=`<div class="top"><button class="btn w" onclick="home()">✖</button><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><span class="chip">${qi+1}/${Q.length}</span></div><div class="bubble" style="margin:10px 0">🚂 جمله را بشنو و کلمه‌ها را به ترتیب بچین</div><button class="big" onclick="say(cur)">🔊</button><div class="slots" id="sl" style="font-size:26px"></div><div class="tiles" id="ti"></div><div class="row" style="justify-content:center"><button class="btn b" onclick="undo()">⌫ پاک کن</button></div>`;draw();setTimeout(()=>say(cur),400)}
+function mapScr(){let h='';for(let g=1;g<=6;g++){const ls=Object.keys(D[g]||{});let open=1;h+=`<div class="panel" style="border-top:8px solid ${COL[g-1]}"><b>${GE[g-1]} پایه ${GN[g-1]}</b><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px">`+ls.map(l=>{const s=P.ls[g+l]||0,o=open;open=s>0;return `<button class="tile" style="width:auto;padding:0 14px;font-size:15px;background:${o?COL[g-1]:'#bbb'}" ${o?`onclick="startGame(D[${g}]['${l}'],'${l}','${g+l}')"`:'disabled'}>${s?'⭐'.repeat(s):o?'▶️':'🔒'} ${l}</button>`}).join('')+`<span style="font-size:34px">${open&&ls.length?'🏁':'🎁'}</span></div></div>`}
+ A.innerHTML=stats()+`<div class="row"><span class="mascot">🗺️</span><div class="bubble">نقشه پارک! هر درس را با ستاره باز کن تا راه بعدی باز شود.</div></div>`+h+nav('map')}
+home();
+</script>
+</body>
+</html>
